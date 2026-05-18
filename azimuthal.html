@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azimuthal — Meridian</title>
+  <meta name="description" content="How azimuthal projections map the globe onto a plane touching a single point, keeping every direction from that point true.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html">Meridian</a>
+      <span class="tagline">An interactive essay on map projections</span>
+    </div>
+  </header>
+
+  <nav class="parts" aria-label="Essay parts">
+    <ol>
+      <li><a href="index.html">1. The impossible problem</a></li>
+      <li><a href="cylindrical.html">2. Cylindrical</a></li>
+      <li><a href="conic.html">3. Conic</a></li>
+      <li><a href="azimuthal.html" aria-current="page">4. Azimuthal</a></li>
+      <li><a href="equal-area.html">5. Equal-area</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <p class="eyebrow">Part 4</p>
+      <h1>Azimuthal maps</h1>
+      <p class="lede">
+        Collapse the cone to a single point and it becomes a plane resting on
+        the globe at one spot. Maps built this way have a special power: every
+        direction from that spot is exactly true.
+      </p>
+
+      <p>
+        An <strong>azimuthal</strong> projection touches the globe at one chosen
+        point — here, the North Pole — and maps the sphere onto the plane there.
+        Parallels become concentric circles around that point; meridians become
+        straight spokes. The word <em>azimuth</em> means a compass direction, and
+        the family's defining gift is in the name: the
+        <strong>azimuth from the centre to any other place is correct</strong>.
+        Aim straight at a point on the map and you are facing it on the real
+        Earth.
+      </p>
+
+      <p>
+        The version shown is <strong>azimuthal equidistant</strong>. It adds a
+        second true quantity: distance. Every straight line drawn from the centre
+        is to true scale, so a ruler from the pole reads real ground distance.
+        The whole world fits — even the South Pole, smeared into the circle that
+        forms the map's outer edge.
+      </p>
+
+      <div class="figure" id="demo"></div>
+
+      <h2>What is kept, what is spent</h2>
+      <p>
+        Probe near the centre and the indicatrix is a near-perfect circle of
+        near-unit area: close to the touch-point, almost nothing is distorted.
+        Probe outward and the ellipses stretch <em>sideways</em> — along the
+        parallels — while staying true along the radial spokes. Distance from the
+        centre is honoured; everything crossways is sacrificed, more and more
+        with range.
+      </p>
+
+      <div class="note">
+        <strong>Where you have seen it.</strong> The flag of the United Nations
+        is an azimuthal equidistant map centred on the North Pole — chosen so no
+        nation sits at a privileged centre and the whole world is embraced at
+        once. The same projection sits behind a radio operator's antenna chart
+        and the range rings on a control tower's display: any context where
+        "which way, and how far, from <em>here</em>" is the only question that
+        matters.
+      </div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a rel="prev" href="conic.html">
+          <span class="dir">Previous, part 3</span>
+          <span class="ttl">← Conic</span>
+        </a>
+        <a class="next" rel="next" href="equal-area.html">
+          <span class="dir">Next, part 5</span>
+          <span class="ttl">Equal-area →</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      Meridian — an interactive essay on map projections. Built with vanilla
+      HTML, CSS and JavaScript; no frameworks, no build step. Keyboard-operable
+      and built to WCAG 2.2 AA.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    Meridian.initMap({
+      mount: "#demo",
+      projection: "azimuthal",
+      caption: "<b>Demo 4 — the azimuthal equidistant projection, polar aspect.</b> " +
+        "Parallels are concentric circles, meridians are spokes. Probe from the " +
+        "centre outward to see distance held true while crosswise shape stretches."
+    });
+  </script>
+</body>
+</html>

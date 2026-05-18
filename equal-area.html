@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equal-area — Meridian</title>
+  <meta name="description" content="How equal-area projections keep every region's true size, and why that honesty matters for maps of the whole world.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html">Meridian</a>
+      <span class="tagline">An interactive essay on map projections</span>
+    </div>
+  </header>
+
+  <nav class="parts" aria-label="Essay parts">
+    <ol>
+      <li><a href="index.html">1. The impossible problem</a></li>
+      <li><a href="cylindrical.html">2. Cylindrical</a></li>
+      <li><a href="conic.html">3. Conic</a></li>
+      <li><a href="azimuthal.html">4. Azimuthal</a></li>
+      <li><a href="equal-area.html" aria-current="page">5. Equal-area</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <p class="eyebrow">Part 5</p>
+      <h1>Equal-area maps</h1>
+      <p class="lede">
+        Mercator kept angles and let areas run wild. Turn the bargain around:
+        hold every region's true size, and accept that shapes must bend. For a
+        map of the whole world, that is often the honest choice.
+      </p>
+
+      <p>
+        An <strong>equal-area</strong> projection guarantees one thing: any
+        region covers a patch of the map proportional to its true area on the
+        globe. A country cannot bloat; a continent cannot shrink. The
+        projection below is the <strong>Mollweide</strong>, drawn in 1805 — an
+        ellipse twice as wide as it is tall, meridians sweeping as graceful
+        curves to the poles.
+      </p>
+
+      <div class="figure" id="demo"></div>
+
+      <h2>The indicatrix tells on it</h2>
+      <p>
+        Watch the Tissot ellipses as you move the probe. Their
+        <strong>area</strong> barely changes — wherever you look, the area scale
+        stays close to one. That is the guarantee, kept. But their
+        <strong>shape</strong> shifts constantly: round near the centre, leaning
+        and squashed toward the corners. An equal-area map spends angular
+        fidelity to buy honest size. The indicatrices keep their area and lose
+        their roundness — the exact opposite of Mercator's bargain.
+      </p>
+
+      <p>
+        That is why equal-area projections — Mollweide, and relatives such as
+        Eckert, Goode and Equal Earth — are the standard for any map showing how
+        a quantity is <em>distributed</em>: population, rainfall, forest cover,
+        votes. If areas were distorted, the eye would read the distortion as
+        data. Honest area means honest comparison.
+      </p>
+
+      <div class="note">
+        <strong>No map is neutral.</strong> Every projection in this essay was a
+        choice about what to keep and what to surrender. Conformal or equal-area,
+        cylinder or cone or plane — there is no view from nowhere, only a view
+        chosen for a purpose. The mapmaker's real skill is not avoiding
+        distortion. It is distorting on purpose, in the service of the question
+        the map exists to answer.
+      </div>
+
+      <h2>The whole journey</h2>
+      <p>
+        Five pages, one impossibility. A sphere cannot be flattened — Gauss
+        proved it — so every map stretches the truth. Cylindrical projections
+        keep angles for the navigator; conic projections hug a mid-latitude band
+        for the nation; azimuthal projections keep direction and distance from a
+        single point; equal-area projections keep size for the honest comparison
+        of the whole. Four bargains, no winner. Only the right map for the
+        question being asked.
+      </p>
+
+      <nav class="pager" aria-label="Pagination">
+        <a rel="prev" href="azimuthal.html">
+          <span class="dir">Previous, part 4</span>
+          <span class="ttl">← Azimuthal</span>
+        </a>
+        <a class="next" rel="next" href="index.html">
+          <span class="dir">Back to the start</span>
+          <span class="ttl">Part 1: The impossible problem →</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      Meridian — an interactive essay on map projections. Built with vanilla
+      HTML, CSS and JavaScript; no frameworks, no build step. Keyboard-operable
+      and built to WCAG 2.2 AA.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    Meridian.initMap({
+      mount: "#demo",
+      projection: "mollweide",
+      caption: "<b>Demo 5 — the Mollweide projection.</b> An equal-area world in an " +
+        "ellipse. Probe widely: the area scale holds near one everywhere, while " +
+        "the indicatrices lean and flatten toward the edges."
+    });
+  </script>
+</body>
+</html>

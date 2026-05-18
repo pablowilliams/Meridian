@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The impossible problem — Meridian</title>
+  <meta name="description" content="An interactive essay on map projections. Part one: why no flat map of the Earth can ever be free of distortion.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html">Meridian</a>
+      <span class="tagline">An interactive essay on map projections</span>
+    </div>
+  </header>
+
+  <nav class="parts" aria-label="Essay parts">
+    <ol>
+      <li><a href="index.html" aria-current="page">1. The impossible problem</a></li>
+      <li><a href="cylindrical.html">2. Cylindrical</a></li>
+      <li><a href="conic.html">3. Conic</a></li>
+      <li><a href="azimuthal.html">4. Azimuthal</a></li>
+      <li><a href="equal-area.html">5. Equal-area</a></li>
+    </ol>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <p class="eyebrow">Part 1</p>
+      <h1>The impossible problem</h1>
+      <p class="lede">
+        Every flat map of the world is wrong. Not carelessly wrong — wrong by
+        mathematical necessity. You cannot flatten a sphere. The only choice a
+        mapmaker has is which kind of wrong to be.
+      </p>
+
+      <p>
+        Take an orange peel and try to press it flat. It tears, or it crumples.
+        A sphere has <strong>intrinsic curvature</strong>; a flat plane does not;
+        and no amount of cleverness bridges that gap. In 1827 Carl Friedrich
+        Gauss proved it outright. His <em>Theorema Egregium</em> — the
+        "remarkable theorem" — shows curvature is a property a surface keeps no
+        matter how it is bent without stretching. A sphere can never become a
+        plane without <strong>stretching</strong>, and stretching is distortion.
+      </p>
+
+      <p>
+        So a <strong>map projection</strong> is a rule for stretching: a
+        recipe assigning every latitude and longitude on the globe a point on
+        the page. The globe and the map below are the same world under the
+        simplest such rule — longitude becomes horizontal distance, latitude
+        becomes vertical distance. Drag the globe to rotate it.
+      </p>
+
+      <div class="figure" id="demo"></div>
+
+      <h2>Reading the distortion</h2>
+      <p>
+        The ellipses on the map are the mapmaker's measuring instrument:
+        <strong>Tissot's indicatrix</strong>. Imagine a tiny circle drawn on the
+        globe — on the globe, every one of them is identical. Draw those same
+        circles as the projection renders them, and they become ellipses. The
+        ellipse <em>is</em> the distortion, made visible.
+      </p>
+      <p>
+        On this map the ellipses tell a stark story. Near the equator they are
+        nearly circular and nearly true. Toward the poles they stretch wider and
+        wider — because every meridian has been pried apart to the same width as
+        the equator, when on the globe the meridians close to a point. Move the
+        probe up in latitude and watch the area scale climb. The poles, in
+        truth single points, are smeared across the entire top edge.
+      </p>
+
+      <div class="note">
+        <strong>Three things to give up — pick.</strong> A projection might keep
+        <em>angles</em> true (shapes look right locally), or keep <em>areas</em>
+        true (no country bloats), or keep certain <em>distances</em> true. It can
+        never keep all three at once. Each page that follows is a different
+        bargain — and the bargain is the whole art.
+      </div>
+
+      <nav class="pager" aria-label="Pagination">
+        <span aria-disabled="true">
+          <span class="dir">Previous</span>
+          <span class="ttl">The beginning</span>
+        </span>
+        <a class="next" rel="next" href="cylindrical.html">
+          <span class="dir">Next, part 2</span>
+          <span class="ttl">Cylindrical →</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      Meridian — an interactive essay on map projections. Built with vanilla
+      HTML, CSS and JavaScript; no frameworks, no build step. Keyboard-operable
+      and built to WCAG 2.2 AA.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    Meridian.initMap({
+      mount: "#demo",
+      projection: "equirect",
+      caption: "<b>Demo 1 — the equirectangular projection.</b> The plainest rule there " +
+        "is. Drag the globe to rotate it; move the probe on the map, by click or " +
+        "arrow keys, to read how far the truth has been stretched."
+    });
+  </script>
+</body>
+</html>
