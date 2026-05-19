@@ -514,3 +514,121 @@ canvas.figure-canvas.globe { aspect-ratio: 1; max-width: 11rem; cursor: grab; }
 canvas.figure-canvas.globe:active { cursor: grabbing; }
 canvas.figure-canvas.map   { aspect-ratio: 2 / 1; max-width: 100%; }
 canvas.figure-canvas.map.tall { aspect-ratio: 1 / 1; }
+
+
+/* ---- Single-scroll dissertation layout -------------------------------- */
+.progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: transparent;
+  z-index: 70;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+
+.docmeta {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.6rem;
+}
+.docmeta b { color: var(--ink); font-weight: 700; }
+
+.abstract {
+  background: var(--bg-sunk);
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  padding: 1.2rem 1.4rem;
+  margin: 1.8rem 0 2.2rem;
+}
+.abstract h2 {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-d);
+  margin: 0 0 0.5rem;
+}
+.abstract p { font-size: 1.06rem; margin-bottom: 0.6rem; }
+.abstract p:last-child { margin-bottom: 0; }
+
+/* table of contents */
+.toc {
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  padding: 1rem 1.3rem 1.2rem;
+  margin: 2rem 0 2.6rem;
+  font-family: var(--sans);
+}
+.toc h2 {
+  font-size: 0.82rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-d);
+  margin: 0 0 0.6rem;
+}
+.toc ol { margin: 0; padding-left: 1.4rem; }
+.toc li { margin: 0.28rem 0; font-size: 0.96rem; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { color: var(--accent-d); text-decoration: underline; }
+
+/* numbered sections */
+.essay section { scroll-margin-top: 1.5rem; }
+.essay section > h2 {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.8rem;
+  margin-top: 3rem;
+}
+.secnum {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--accent-d);
+  margin-right: 0.5rem;
+}
+
+/* references */
+.references { margin-top: 1rem; }
+.references ol { padding-left: 1.6rem; }
+.references li {
+  margin: 0.5rem 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.references li::marker { color: var(--ink-soft); }
+.cite {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+a.cite { color: var(--accent-d); text-decoration: none; }
+a.cite:hover { text-decoration: underline; }
+
+/* a key-term definition aside */
+.term {
+  border-left: 3px solid var(--accent);
+  padding: 0.1rem 0 0.1rem 1rem;
+  margin: 1.4rem 0;
+}
+.term dt {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.term dd { margin: 0.2rem 0 0; color: var(--ink-soft); font-size: 1.02rem; }
+
+/* back-to-top */
+.totop {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--accent-d);
+  text-decoration: none;
+}

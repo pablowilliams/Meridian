@@ -3,101 +3,407 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The impossible problem — Meridian</title>
-  <meta name="description" content="An interactive essay on map projections. Part one: why no flat map of the Earth can ever be free of distortion.">
+  <title>Meridian: an interactive monograph on map projections</title>
+  <meta name="description" content="A long-form interactive treatment of map projections: why a sphere cannot be flattened, Tissot's indicatrix, and the cylindrical, conic, azimuthal and equal-area families. With a literature review.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
   <header class="site-head">
     <div class="wrap">
       <a class="brand" href="index.html">Meridian</a>
-      <span class="tagline">An interactive essay on map projections</span>
+      <span class="tagline">An interactive monograph on map projections</span>
     </div>
   </header>
 
-  <nav class="parts" aria-label="Essay parts">
-    <ol>
-      <li><a href="index.html" aria-current="page">1. The impossible problem</a></li>
-      <li><a href="cylindrical.html">2. Cylindrical</a></li>
-      <li><a href="conic.html">3. Conic</a></li>
-      <li><a href="azimuthal.html">4. Azimuthal</a></li>
-      <li><a href="equal-area.html">5. Equal-area</a></li>
-    </ol>
-  </nav>
-
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1" class="essay">
     <div class="wrap">
-      <p class="eyebrow">Part 1</p>
-      <h1>The impossible problem</h1>
+      <h1>Meridian</h1>
       <p class="lede">
-        Every flat map of the world is wrong. Not carelessly wrong — wrong by
-        mathematical necessity. You cannot flatten a sphere. The only choice a
-        mapmaker has is which kind of wrong to be.
+        Why every flat map of the Earth is wrong, why the wrongness cannot be
+        removed, and how a mapmaker chooses which form of wrongness to accept.
       </p>
 
-      <p>
-        Take an orange peel and try to press it flat. It tears, or it crumples.
-        A sphere has <strong>intrinsic curvature</strong>; a flat plane does not;
-        and no amount of cleverness bridges that gap. In 1827 Carl Friedrich
-        Gauss proved it outright. His <em>Theorema Egregium</em> — the
-        "remarkable theorem" — shows curvature is a property a surface keeps no
-        matter how it is bent without stretching. A sphere can never become a
-        plane without <strong>stretching</strong>, and stretching is distortion.
+      <p class="docmeta">
+        An interactive monograph in eight sections, with five live figures.
+        <b>Reading time</b> roughly forty minutes. The figures are operable by
+        mouse, touch and keyboard, and the document conforms to WCAG&nbsp;2.2&nbsp;AA.
+        Built as a single static page in vanilla HTML, CSS and JavaScript, with
+        no framework and no build step.
       </p>
 
-      <p>
-        So a <strong>map projection</strong> is a rule for stretching: a
-        recipe assigning every latitude and longitude on the globe a point on
-        the page. The globe and the map below are the same world under the
-        simplest such rule — longitude becomes horizontal distance, latitude
-        becomes vertical distance. Drag the globe to rotate it.
-      </p>
+      <section class="abstract" aria-label="Abstract">
+        <h2>Abstract</h2>
+        <p>
+          A map projection is a rule for representing the curved surface of the
+          Earth on a flat sheet. No such rule can avoid distortion, and this
+          document develops the subject from that fact. It begins with the
+          theorem of Gauss that makes the distortion unavoidable, and reviews the
+          historical development of the field, in which projections devised for
+          particular purposes were succeeded by a systematic theory of the
+          choices involved. It then introduces Tissot's indicatrix, the
+          instrument that measures distortion at a point, and uses it to treat
+          the four projection families in turn: the cylindrical projections and
+          the conformal Mercator, the conic projections suited to mid-latitude
+          regions, the azimuthal projections that preserve direction from a
+          point, and the equal-area projections that preserve size.
+        </p>
+        <p>
+          Every figure pairs a rotatable orthographic globe with a flat map. The
+          flat map carries a graticule and Tissot's indicatrix, and each
+          indicatrix is computed the rigorous way: a small circle on the sphere
+          is run through the projection and drawn as the ellipse it becomes. A
+          keyboard-movable probe reports the area and angular distortion at any
+          point.
+        </p>
+      </section>
 
-      <div class="figure" id="demo"></div>
-
-      <h2>Reading the distortion</h2>
-      <p>
-        The ellipses on the map are the mapmaker's measuring instrument:
-        <strong>Tissot's indicatrix</strong>. Imagine a tiny circle drawn on the
-        globe — on the globe, every one of them is identical. Draw those same
-        circles as the projection renders them, and they become ellipses. The
-        ellipse <em>is</em> the distortion, made visible.
-      </p>
-      <p>
-        On this map the ellipses tell a stark story. Near the equator they are
-        nearly circular and nearly true. Toward the poles they stretch wider and
-        wider — because every meridian has been pried apart to the same width as
-        the equator, when on the globe the meridians close to a point. Move the
-        probe up in latitude and watch the area scale climb. The poles, in
-        truth single points, are smeared across the entire top edge.
-      </p>
-
-      <div class="note">
-        <strong>Three things to give up — pick.</strong> A projection might keep
-        <em>angles</em> true (shapes look right locally), or keep <em>areas</em>
-        true (no country bloats), or keep certain <em>distances</em> true. It can
-        never keep all three at once. Each page that follows is a different
-        bargain — and the bargain is the whole art.
-      </div>
-
-      <nav class="pager" aria-label="Pagination">
-        <span aria-disabled="true">
-          <span class="dir">Previous</span>
-          <span class="ttl">The beginning</span>
-        </span>
-        <a class="next" rel="next" href="cylindrical.html">
-          <span class="dir">Next, part 2</span>
-          <span class="ttl">Cylindrical →</span>
-        </a>
+      <nav class="toc" aria-label="Table of contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#s1">The impossible problem</a></li>
+          <li><a href="#s2">A history of map projections: a literature review</a></li>
+          <li><a href="#s3">Tissot's indicatrix</a></li>
+          <li><a href="#s4">Cylindrical projections</a></li>
+          <li><a href="#s5">Conic projections</a></li>
+          <li><a href="#s6">Azimuthal projections</a></li>
+          <li><a href="#s7">Equal-area projections</a></li>
+          <li><a href="#s8">Conclusion</a></li>
+        </ol>
       </nav>
+
+      <section id="s1">
+        <h2><span class="secnum">1</span>The impossible problem</h2>
+        <p>
+          A globe represents the Earth without distortion, but a globe cannot be
+          carried in a pocket, printed in a book, or displayed on a screen. For
+          those purposes the spherical surface must be rendered on a flat one,
+          and the rendering is never faithful. The reason is not a want of
+          ingenuity. It is a theorem.
+        </p>
+        <p>
+          A sphere and a plane differ in a property that mathematicians call
+          intrinsic curvature, and the difference cannot be removed by any
+          bending that does not also stretch. An orange peel pressed flat must
+          tear or crease; it cannot be made to lie flat while keeping every
+          distance upon it unchanged. Carl Friedrich Gauss proved the general
+          statement in 1827. His result, which he named the
+          <i>Theorema Egregium</i>, the remarkable theorem, established that
+          curvature is intrinsic to a surface and is preserved under any bending
+          that does not stretch. Because the sphere and the plane have different
+          curvature, no stretch-free correspondence between them exists, and
+          every flat map is therefore a stretched representation of the Earth.
+        </p>
+        <p>
+          A map projection is a precise statement of how the stretching is to be
+          done: a rule assigning to each latitude and longitude on the globe a
+          point on the sheet. Since distortion cannot be eliminated, the rule
+          can only distribute it. A projection may keep angles faithful, so that
+          small shapes are correct, or keep areas faithful, so that no region is
+          inflated relative to another, or keep certain distances faithful. It
+          cannot keep all of them. The design of a projection is the deliberate
+          choice of which fidelity to keep and which to surrender, and this
+          document is an account of those choices.
+        </p>
+      </section>
+
+      <section id="s2">
+        <h2><span class="secnum">2</span>A history of map projections: a literature review</h2>
+        <p>
+          The study of projections passed through three phases: a long period of
+          projections devised individually for particular needs, a shorter
+          period in which their design was placed on a systematic mathematical
+          footing, and a modern period of cataloguing and of projections designed
+          by explicit compromise. This section traces that course, with the usual
+          emphasis on the limitation each advance was meant to remove.
+        </p>
+        <p>
+          Projection is an ancient practice; Ptolemy described conic
+          constructions in his <i>Geography</i> in the second century. For more
+          than a millennium afterward, projections were devised one at a time,
+          each for an immediate purpose. The most consequential of them was
+          published by Gerardus Mercator in 1569
+          <a class="cite" href="#ref-1">[1]</a>, and its purpose was navigation.
+          Mercator's projection has the property that a course of constant
+          compass bearing appears as a straight line, so that a navigator could
+          rule a line between two ports and read off a single heading to sail.
+          The projection answered that need so completely that its severe
+          distortion of area, which inflates the high latitudes without bound,
+          was accepted for centuries as the price.
+        </p>
+        <p>
+          The individual projections accumulated without a unifying theory until
+          Johann Heinrich Lambert supplied one in 1772
+          <a class="cite" href="#ref-2">[2]</a>. Lambert's contribution was
+          method. Rather than devise a projection and then examine its
+          properties, he began from a property to be preserved, conformality or
+          equal area, and derived the projection that preserved it. From this
+          systematic approach came a whole set of projections still in
+          constant use, among them the Lambert conformal conic and the Lambert
+          azimuthal equal-area. The design of projections became a branch of
+          mathematics rather than a craft.
+        </p>
+        <p>
+          A deeper question remained unanswered even so: was the distortion that
+          every projection exhibited a removable defect or a necessary one? Gauss
+          settled it in 1827 with the theorem of the previous section
+          <a class="cite" href="#ref-3">[3]</a>. The <i>Theorema Egregium</i>
+          proved the distortion necessary, and in doing so it changed the
+          object of the field. The goal could no longer be a faithful map,
+          because none exists. It had to be the understanding and the deliberate
+          control of an unavoidable distortion. What that goal required was a way
+          to measure distortion precisely, and the measure was provided by
+          Nicolas Auguste Tissot, whose construction, developed from the 1850s
+          and given its full treatment in 1881 <a class="cite" href="#ref-4">[4]</a>,
+          is the indicatrix described in section three. Tissot's indicatrix made
+          the comparison of projections a quantitative matter rather than a
+          question of judgement.
+        </p>
+        <p>
+          The modern period is one of cataloguing and of explicit compromise.
+          John Snyder's <i>Map Projections: A Working Manual</i> of 1987
+          <a class="cite" href="#ref-5">[5]</a> collected the formulae,
+          properties and appropriate uses of the projections in practical use
+          into a single reference, and his later history, <i>Flattening the
+          Earth</i> <a class="cite" href="#ref-6">[6]</a>, recorded how each had
+          come about. The period also produced projections designed to preserve
+          no property exactly. Arthur Robinson's projection of 1963
+          <a class="cite" href="#ref-7">[7]</a> was constructed by adjusting a
+          table of values until the whole-world map simply looked right, trading
+          every mathematical fidelity for an overall balance of appearance. The
+          history thus closes where it began, with projections devised for a
+          purpose, but the purpose is now stated openly and the distortion is
+          understood, measured and chosen rather than merely suffered.
+        </p>
+        <a class="totop" href="#main">Return to contents</a>
+      </section>
+
+      <section id="s3">
+        <h2><span class="secnum">3</span>Tissot's indicatrix</h2>
+        <p>
+          To compare projections one must measure distortion, and to measure it
+          one needs an instrument that works at a single point, because
+          distortion varies across a map. Tissot's indicatrix is that
+          instrument. Consider a very small circle drawn on the surface of the
+          globe. On the globe every such circle is identical. Run the circle
+          through a projection and it is in general no longer a circle but an
+          ellipse, and the shape, size and orientation of that ellipse record
+          exactly what the projection has done to the neighbourhood of that
+          point.
+        </p>
+
+        <div id="fig-equirect"></div>
+
+        <p>
+          The figure shows the simplest projection, the equirectangular, on which
+          longitude becomes horizontal distance and latitude becomes vertical
+          distance in direct proportion. Its indicatrices tell a plain story.
+          Near the equator they are nearly circular and nearly true to size.
+          Toward the poles they stretch wider and wider, because every meridian
+          has been pried apart to the full width of the equator while on the
+          globe the meridians converge to a point. Two quantities summarise each
+          ellipse. Its area, compared with the area of the undistorted circle,
+          gives the projection's area distortion at that point. Its departure
+          from a circular shape gives the angular distortion. The probe reports
+          both. With this instrument the four families of the following sections
+          can be compared on a common and exact footing.
+        </p>
+      </section>
+
+      <section id="s4">
+        <h2><span class="secnum">4</span>Cylindrical projections</h2>
+        <p>
+          A cylindrical projection may be pictured as the globe wrapped in a
+          cylinder, its features cast outward onto the cylinder, and the cylinder
+          then unrolled. Meridians become equally spaced vertical lines and
+          parallels become horizontal lines. The one freedom left to the designer
+          is the spacing of the parallels, the vertical distance between the
+          horizontal lines, and that single choice fixes the projection's
+          character.
+        </p>
+        <p>
+          Mercator made a definite demand of that choice: the map was to be
+          conformal, preserving angles everywhere, so that any small shape
+          appeared true. Conformality requires that the vertical stretching at
+          each latitude match exactly the horizontal stretching the cylinder
+          already imposes. Near the poles the horizontal stretching grows without
+          bound, so the parallels must be spaced ever further apart to keep pace.
+        </p>
+
+        <div id="fig-mercator"></div>
+
+        <p>
+          The indicatrices state the bargain exactly. On the Mercator projection
+          every indicatrix is a circle, which is conformality made visible: a
+          circle has no long axis, so no direction is favoured and angles are
+          preserved. The probe confirms that the angular distortion is zero
+          everywhere. The circles' size, however, grows enormously toward the
+          poles. Shape has been kept by surrendering area without limit, and this
+          is the origin of the projection's most criticised feature, the
+          appearance of Greenland as the rival of Africa though Africa is the
+          larger by a factor of fourteen. Greenland is not drawn too large by
+          error; it sits where the indicatrix has swollen. The projection
+          nonetheless endured for four centuries, because for the navigator's
+          single purpose, a straight line of constant bearing, nothing surpassed
+          it.
+        </p>
+      </section>
+
+      <section id="s5">
+        <h2><span class="secnum">5</span>Conic projections</h2>
+        <p>
+          A cylinder touches the globe along a single line, the equator, and so
+          a cylindrical projection serves the tropics well and the rest of the
+          world poorly. A cone can be set on the globe so that it touches, or
+          cuts through, at a latitude of the designer's choosing, which moves the
+          region of low distortion to wherever it is wanted.
+        </p>
+        <p>
+          A conic projection casts the globe onto such a cone and unrolls the
+          cone into a fan. Meridians become straight lines radiating from a
+          point and parallels become concentric arcs. The cone is usually chosen
+          to cut the globe along two standard parallels, two latitudes at which
+          the map touches the sphere and the scale is exactly true. Between the
+          standard parallels the map is slightly compressed; outside them it is
+          slightly stretched; and across the whole band they straddle the
+          distortion stays small.
+        </p>
+
+        <div id="fig-conic"></div>
+
+        <p>
+          The figure's slider moves the standard parallel, and the probe confirms
+          the effect: along the standard parallels the indicatrices are nearly
+          true circles of nearly unit area, and the distortion grows only as the
+          probe moves well above or below them. The practical lesson is to aim
+          the projection, choosing standard parallels that bracket the region of
+          interest. This is why conic projections are the basis of the official
+          maps of mid-latitude countries. The national surveys of the United
+          States, of much of Europe, and of the broad east-west expanses of
+          Russia and Canada rest on conic projections, because a cone can be
+          tuned to follow one wide band of latitude closely.
+        </p>
+      </section>
+
+      <section id="s6">
+        <h2><span class="secnum">6</span>Azimuthal projections</h2>
+        <p>
+          Collapsing the cone until it touches the globe at only a single point
+          gives a plane resting on the globe, and a projection onto that plane is
+          called azimuthal. Parallels become concentric circles about the point
+          of contact and meridians become straight spokes radiating from it. The
+          figure uses the North Pole as the point of contact.
+        </p>
+        <p>
+          The defining property is named in the word azimuth, which means a
+          compass direction. On an azimuthal projection the direction from the
+          point of contact to any other place is correct: a straight line drawn
+          on the map from the centre points along the true bearing to its
+          destination. The particular azimuthal projection shown, the azimuthal
+          equidistant, adds a second fidelity. Distances measured from the centre
+          are also true to scale, so a ruler laid from the centre reads genuine
+          ground distance. The whole Earth fits within the figure, the opposite
+          pole spread around the outer rim.
+        </p>
+
+        <div id="fig-azimuthal"></div>
+
+        <p>
+          The probe shows what is kept and what is spent. Near the centre the
+          indicatrix is a near-perfect circle of near-unit area, so close to the
+          point of contact little is distorted. Moving outward, the ellipses
+          stretch along the parallels, sideways to the radial spokes, while
+          remaining true along the spokes themselves. Direction and radial
+          distance are honoured; shape across the radial direction is given up,
+          increasingly so with distance from the centre. The projection is the
+          natural choice wherever the controlling question is direction and
+          distance from one place, as on the range rings of a control tower's
+          display or the antenna chart of a radio operator, and the polar
+          azimuthal equidistant map is the projection on the flag of the United
+          Nations.
+        </p>
+      </section>
+
+      <section id="s7">
+        <h2><span class="secnum">7</span>Equal-area projections</h2>
+        <p>
+          Mercator preserved angles and allowed area to grow without limit. The
+          opposite choice is to preserve area exactly and to allow shape to bend.
+          For a map of the whole world this is frequently the sounder choice, and
+          a projection that makes it is called equal-area.
+        </p>
+        <p>
+          An equal-area projection guarantees that any region occupies a portion
+          of the map proportional to its true area on the globe. No country can
+          be inflated and none can be diminished. The figure shows the Mollweide
+          projection, published by Karl Mollweide in 1805, an ellipse twice as
+          wide as it is tall, with meridians curving as smooth arcs to the poles.
+        </p>
+
+        <div id="fig-mollweide"></div>
+
+        <p>
+          The indicatrices report the consequence. Their area, wherever the probe
+          is placed, stays close to that of the undistorted circle, which is the
+          guarantee being kept. Their shape, however, changes constantly: round
+          near the centre of the map, increasingly leaning and flattened toward
+          the corners. An equal-area projection spends angular fidelity to buy
+          honest area, the exact reverse of Mercator's bargain. This is why
+          equal-area projections are the standard for any map whose purpose is to
+          show how a quantity is distributed, population or rainfall or forest
+          cover, since a distortion of area would be read by the eye as a feature
+          of the data itself.
+        </p>
+      </section>
+
+      <section id="s8">
+        <h2><span class="secnum">8</span>Conclusion</h2>
+        <p>
+          The study of map projections begins from an impossibility. Gauss proved
+          that a sphere cannot be flattened without distortion, so the question
+          is never how to avoid distortion but how to distribute it. Tissot's
+          indicatrix made the distribution measurable, turning each projection
+          into a definite pattern of area distortion and angular distortion
+          across the map. Against that common measure the four families take
+          their places. Cylindrical projections, and the conformal Mercator, keep
+          angles for the navigator. Conic projections hold a chosen band of
+          mid-latitudes closely for the national survey. Azimuthal projections
+          keep direction and distance from a single point. Equal-area
+          projections keep size for the honest comparison of distributions.
+        </p>
+        <p>
+          The literature review placed these families in their history, from the
+          purpose-built projections of Ptolemy and Mercator, through Lambert's
+          systematic theory and Gauss's proof that the distortion is necessary,
+          to Tissot's measure and the modern catalogue. A reader who has followed
+          the argument here holds the conclusion the whole field rests on. There
+          is no correct map of the world, only a map correct for a question, and
+          the mapmaker's skill lies not in escaping distortion but in choosing
+          it.
+        </p>
+        <a class="totop" href="#main">Return to contents</a>
+      </section>
+
+      <section id="refs" class="references" aria-label="References">
+        <h2><span class="secnum">R</span>References</h2>
+        <ol>
+          <li id="ref-1">Mercator, G. (1569). <i>Nova et aucta orbis terrae descriptio ad usum navigantium emendate accommodata</i>.</li>
+          <li id="ref-2">Lambert, J. H. (1772). <i>Anmerkungen und Zusätze zur Entwerfung der Land- und Himmelscharten</i>.</li>
+          <li id="ref-3">Gauss, C. F. (1827). <i>Disquisitiones generales circa superficies curvas</i>.</li>
+          <li id="ref-4">Tissot, N. A. (1881). <i>Mémoire sur la représentation des surfaces et les projections des cartes géographiques</i>. Gauthier-Villars.</li>
+          <li id="ref-5">Snyder, J. P. (1987). <i>Map Projections — A Working Manual</i>. United States Geological Survey Professional Paper 1395.</li>
+          <li id="ref-6">Snyder, J. P. (1993). <i>Flattening the Earth: Two Thousand Years of Map Projections</i>. University of Chicago Press.</li>
+          <li id="ref-7">Robinson, A. (1974). A new map projection: its development and characteristics. <i>International Yearbook of Cartography</i>, 14.</li>
+        </ol>
+      </section>
     </div>
   </main>
 
   <footer class="site-foot">
     <div class="wrap">
-      Meridian — an interactive essay on map projections. Built with vanilla
+      Meridian — an interactive monograph on map projections. Built with vanilla
       HTML, CSS and JavaScript; no frameworks, no build step. Keyboard-operable
       and built to WCAG 2.2 AA.
     </div>
@@ -105,13 +411,31 @@
 
   <script src="app.js"></script>
   <script>
-    Meridian.initMap({
-      mount: "#demo",
-      projection: "equirect",
-      caption: "<b>Demo 1 — the equirectangular projection.</b> The plainest rule there " +
-        "is. Drag the globe to rotate it; move the probe on the map, by click or " +
-        "arrow keys, to read how far the truth has been stretched."
-    });
+    (function () {
+      var bar = document.getElementById("progress-bar");
+      function upd() {
+        var h = document.documentElement, m = h.scrollHeight - h.clientHeight;
+        bar.style.width = (m <= 0 ? 0 : Math.min(1, h.scrollTop / m) * 100) + "%";
+      }
+      addEventListener("scroll", upd, { passive: true });
+      addEventListener("resize", upd);
+      upd();
+    })();
+    Meridian.initMap({ mount: "#fig-equirect", projection: "equirect",
+      caption: "<b>Figure 1.</b> The equirectangular projection. Tissot's indicatrices " +
+        "are near-true at the equator and stretch toward the poles." });
+    Meridian.initMap({ mount: "#fig-mercator", projection: "mercator",
+      caption: "<b>Figure 2.</b> The Mercator projection. Every indicatrix is a circle — " +
+        "angles are true — but their area grows without bound toward the poles." });
+    Meridian.initMap({ mount: "#fig-conic", projection: "conic", parallel: 25,
+      caption: "<b>Figure 3.</b> An equidistant conic projection. The slider aims the " +
+        "low-distortion band by moving the standard parallel." });
+    Meridian.initMap({ mount: "#fig-azimuthal", projection: "azimuthal",
+      caption: "<b>Figure 4.</b> The azimuthal equidistant projection, polar aspect. " +
+        "Direction and distance from the centre are true." });
+    Meridian.initMap({ mount: "#fig-mollweide", projection: "mollweide",
+      caption: "<b>Figure 5.</b> The Mollweide projection. Indicatrix area holds near " +
+        "constant everywhere; shape leans and flattens toward the edges." });
   </script>
 </body>
 </html>
